@@ -33,9 +33,9 @@ class School:
     }
     # Menu Method 
     def menu(self):
-        print("\n"+ "*"*40)
+        print("\n"+ "-"*40)
         print(f"{"🎓Student Management System":^40}")
-        print("*"*40)
+        print("-"*40)
         print(f'''
             1. Add Student
             2. View Students
@@ -118,6 +118,7 @@ class School:
         for student in self.students:
             if student.roll == roll:
                 self.students.remove(student)
+                print("Student removed successfully")
                 break
         else:
             print("Student not found")
@@ -129,7 +130,11 @@ class School:
         for student in self.students:
             if student.classes == class_no:
                 found = True
-                student.view_students()
+                print(f"Name: {student.name}")
+                print(f"Roll no.: {student.roll}")
+                print(f"Marks: {student.marks}")
+                print(f"Class: {student.classes}")
+                print("-"*30)
 
         if not found:
             print("No Student found in this class")
@@ -144,3 +149,30 @@ class School:
     # Exit program
     def exit_program(self):
         print("Thankyou!!")
+
+if __name__ == "__main__":
+    school = School()
+    ch = "yes"
+    while ch =="yes":
+        school.menu()
+        choice = int(input("Enter your choice(1-8):"))
+
+        actions = {
+                1: school.add_student,
+                2: school.view_students,
+                3: school.search_student,
+                4: school.update_marks,
+                5: school.delete_student,
+                6: school.view_class_wise_student,
+                7: school.show_class_teacher,
+                8: school.exit_program
+            }
+        
+        if choice in actions:
+            actions[choice]()
+            if choice == 8:
+                break
+        else:
+            print("Invalid choice! Try again")
+        ch = input("Do you want to continue(yes/no)? ").lower()
+        
