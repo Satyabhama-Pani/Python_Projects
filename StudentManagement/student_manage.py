@@ -17,6 +17,20 @@ class Student:
 # School Class
 class School:
     students = []
+    class_teachers = {
+        1: "Anjali Sharma",
+        2: "Rahul Verma",
+        3: "Priya Singh",
+        4: "Amit Kumar",
+        5: "Neha Gupta",
+        6: "Rohit Mishra",
+        7: "Pooja Vishwakarma",
+        8: "Arjun Pandey",
+        9: "Sneha Patel",
+        10: "Vikash Tiwari",
+        11: "Kavita Joshi",
+        12: "Saurabh Saxena"
+    }
     # Menu Method 
     def menu(self):
         print("\n"+ "*"*40)
@@ -38,7 +52,7 @@ class School:
             self.name = input("Enter a name: ")
             self.roll = int(input("Enter roll number: "))
             self.marks = int(input("Enter marks: "))
-            self.classes = int(input("Enter Class of Student: "))
+            self.classes = int(input("Enter Class of Student(1-12): "))
         except ValueError as v:
             print(f"Error : {v}")
             return
@@ -79,17 +93,54 @@ class School:
     def update_marks(self):
         found = False
         try:
-            self.search_roll = int(input("Enter roll number to search the student: "))
-            self.up_marks = int(input("Enter updated/new marks:"))
+            search_roll = int(input("Enter roll number to search the student: "))
+            up_marks = int(input("Enter updated/new marks:"))
         except ValueError as v:
             print(f"Error: {v}")
             return
         for student in self.students:
-            if student.roll == self.search_roll:
+            if student.roll == search_roll:
                 found = True
-                student.marks = self.up_marks
+                student.marks = up_marks
                 print("Marks Updated successfully")
                 student.display()
                 break
         if not found:
             print("Student not found! Marks can't be updated") 
+
+    # Delete student 
+    def delete_student(self):
+        try:
+            roll = int(input("Enter roll number:"))
+        except ValueError as v:
+            print(f"Error: {v}")
+            return
+        for student in self.students:
+            if student.roll == roll:
+                self.students.remove(student)
+                break
+        else:
+            print("Student not found")
+    # View class wise student
+    def view_class_wise_student(self):
+        class_no = int(input("Enter class number: "))
+        found = False
+
+        for student in self.students:
+            if student.classes == class_no:
+                found = True
+                student.view_students()
+
+        if not found:
+            print("No Student found in this class")
+    # view class teacher
+    def show_class_teacher(self):
+        class_no = int(input("Enter class number: "))
+        if class_no in self.class_teachers:
+            print(f"Class Teacher: {self.class_teachers[class_no]}")
+            print(f"Class: {class_no}")
+        else:
+            print("Invalid class")
+    # Exit program
+    def exit_program(self):
+        print("Thankyou!!")
